@@ -35,7 +35,7 @@ export default function Header() {
           <div className="flex items-center gap-4 max-md:justify-between w-full">
             <a href={routes.home}>
               <img
-                src="https://www.lorenzogarvin.eu/assets/lgalogo100x100.png"
+                src="/images/logoLGA.png"
                 alt="LGA"
                 width={50}
                 height={50}
