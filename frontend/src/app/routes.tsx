@@ -6,6 +6,7 @@ import AdminLoginPage from '@/features/admin/presentation/pages/AdminLoginPage';
 import AdminProjetCreatePage from '@/features/admin/presentation/pages/AdminProjetCreatePage';
 import AdminProjetEditPage from '@/features/admin/presentation/pages/AdminProjetEditPage';
 import AdminProjetListPage from '@/features/admin/presentation/pages/AdminProjetListPage';
+import AtelierPage from '@/features/atelier/presentation/pages/AtelierPage';
 import ContactPage from '@/features/contact/presentation/pages/ContactPage';
 import PrestationsPage from '@/features/prestations/presentation/pages/PrestationsPage';
 import ProjetPage from '@/features/projets/presentation/pages/ProjetPage';
@@ -34,6 +35,7 @@ export const ssgRoutes: RouteRecord[] = [
         element: <Layout />,
         children: [
           { index: true, element: <AccueilPage /> },
+          { path: routes.atelier, element: <AtelierPage /> },
           { path: routes.prestations, element: <PrestationsPage /> },
           { path: routes.contact, element: <ContactPage /> },
           { path: routes.realisationsList, element: <ProjetsListPage /> },
