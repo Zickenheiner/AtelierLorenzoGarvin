@@ -1,7 +1,14 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   mongo:
     image: mongo:4.4
     restart: unless-stopped
+    logging: *default-logging
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASS}
@@ -17,6 +24,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile.prod
     restart: unless-stopped
+    logging: *default-logging
     environment:
       CORS_ORIGIN: ${CORS_ORIGIN}
       MONGO_URL: ${MONGO_URL}
@@ -44,6 +52,7 @@ services:
         VITE_WEB3FORMS_KEY: ${VITE_WEB3FORMS_KEY}
         VITE_SITE_URL: ${VITE_SITE_URL}
     restart: unless-stopped
+    logging: *default-logging
     networks:
       - app
       - proxy

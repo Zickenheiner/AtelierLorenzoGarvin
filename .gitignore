@@ -12,3 +12,6 @@ docker-compose.dev.yml
 Dockerfile.dev
 setup.dev.sh
 .playwright-mcp
+
+# Dumps MongoDB générés par scripts/backup-mongo.sh (cron)
+backups/
