@@ -30,15 +30,23 @@ export default function ContactInfo() {
   return (
     <div className="flex max-w-[450px] flex-col gap-5">
       <h2
-        className="text-[20px] leading-[44px] tracking-[-0.05em] text-black"
+        className="text-[13px] leading-[44px] tracking-[-0.05em] text-black"
         style={{ fontFamily: 'var(--font-display)', fontWeight: 700 }}
       >
         nous contacter via&nbsp;:
       </h2>
 
+      <p
+        className="text-[13px] leading-6 text-[#1a1c1c]"
+        style={{ fontFamily: 'var(--font-body)', fontWeight: 400 }}
+      >
+        N’hésitez pas à me parler de vos idées, vos contraintes ou simplement
+        pour explorer les possibilités — je vous réponds rapidement.
+      </p>
+
       <dl className="grid grid-cols-[auto_1fr] gap-x-8 gap-y-1 pt-4">
         <dt
-          className="text-[16px] leading-6 text-[#1a1c1c]"
+          className="text-[13px] leading-6 text-[#1a1c1c]"
           style={{ fontFamily: 'var(--font-body)', fontWeight: 700 }}
         >
           email
@@ -46,7 +54,7 @@ export default function ContactInfo() {
         <dd>
           <a
             href="mailto:jj@lorenzogarvin.eu"
-            className="text-[16px] leading-6 text-[#1a1c1c] transition-opacity hover:opacity-70"
+            className="text-[13px] leading-6 text-[#1a1c1c] transition-opacity hover:opacity-70"
             style={{ fontFamily: 'var(--font-body)', fontWeight: 400 }}
           >
             jj@lorenzogarvin.eu
@@ -54,7 +62,7 @@ export default function ContactInfo() {
         </dd>
 
         <dt
-          className="text-[16px] leading-6 text-[#1a1c1c]"
+          className="text-[13px] leading-6 text-[#1a1c1c]"
           style={{ fontFamily: 'var(--font-body)', fontWeight: 700 }}
         >
           tel
@@ -62,13 +70,28 @@ export default function ContactInfo() {
         <dd>
           <a
             href="tel:+33664647542"
-            className="text-[16px] leading-6 text-[#1a1c1c] transition-opacity hover:opacity-70"
+            className="text-[13px] leading-6 text-[#1a1c1c] transition-opacity hover:opacity-70"
             style={{ fontFamily: 'var(--font-body)', fontWeight: 400 }}
           >
             06 64 64 75 42
           </a>
         </dd>
       </dl>
+
+      <div className="pt-4">
+        <h3
+          className="text-[13px] leading-6 text-[#1a1c1c]"
+          style={{ fontFamily: 'var(--font-body)', fontWeight: 700 }}
+        >
+          zone d’intervention&nbsp;:
+        </h3>
+        <p
+          className="text-[13px] leading-6 text-[#1a1c1c]"
+          style={{ fontFamily: 'var(--font-body)', fontWeight: 400 }}
+        >
+          Sur l’ensemble du territoire toulousain et ses environs.
+        </p>
+      </div>
 
       <div className="pt-4">
         <button
