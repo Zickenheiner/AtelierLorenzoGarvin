@@ -1,30 +1,92 @@
+import CtaSection from '@/core/components/CtaSection';
 import Seo from '@/core/components/Seo';
+import prestationAnchors from '@/core/constants/prestation-anchors';
 import seo from '@/core/constants/seo';
-import ContexteSection from '../components/ContexteSection';
-import CtaSection from '../../../../core/components/CtaSection';
-import ServiceSection from '../components/ServiceSection';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import HonorairesSection from '../components/HonorairesSection';
+import PrestationSection, { type PrestationGroup } from '../components/PrestationSection';
 
-const SERVICE_01 = `La genèse de chaque projet repose sur une lecture attentive du lieu, de la lumière et des usages. L’architecture que l’atelier développe devient plus qu’une simple construction : elle se transforme en une expérience sensible et pensée dans les moindres détails.
+const PRESTATIONS_INTRO =
+  'Spécialisé dans la rénovation, la réhabilitation et l’amélioration énergétique du bâti existant, l’atelier LGA accompagne particuliers et professionnels à chaque étape de leur projet, de l’étude préalable jusqu’à la réalisation des travaux.';
 
-Le design soigné ne se limite pas à l’esthétique. Il s’exprime dans la précision des proportions, la qualité des matériaux et la cohérence entre les espaces. Les espaces sont conçus pour être vécus : ils s’adaptent aux rythmes du quotidien tout en offrant une sensation de confort, de fluidité et de sérénité.
+const CONCEPTION_GROUPS: PrestationGroup[] = [
+  {
+    id: prestationAnchors.etudesConseil,
+    title: 'Études et conseil',
+    items: [
+      {
+        title: 'Visite conseil avant achat',
+        body: 'Bénéficiez d’un regard professionnel avant l’acquisition d’un bien immobilier. Nous analysons le potentiel du lieu, les contraintes techniques et réglementaires ainsi que les possibilités d’aménagement afin de vous aider à prendre une décision éclairée.',
+      },
+      {
+        title: 'Étude de faisabilité',
+        body: 'Analyse du potentiel d’un terrain ou d’un bâtiment existant, vérification des contraintes réglementaires, techniques et budgétaires, définition des scénarios d’intervention et premières estimations du projet.',
+      },
+    ],
+  },
+  {
+    id: prestationAnchors.conceptionArchitecturale,
+    title: 'Conception architecturale',
+    body: 'La conception constitue le cœur de notre métier. Chaque projet est développé à partir des caractéristiques du lieu, des usages et des objectifs du maître d’ouvrage afin de proposer une réponse cohérente, durable et adaptée.',
+    items: [
+      {
+        id: prestationAnchors.renovationRehabilitation,
+        title: 'Rénovation et réhabilitation',
+        body: 'Valorisation du bâti existant, amélioration du confort et des performances énergétiques, restructuration des espaces et adaptation aux nouveaux usages.',
+      },
+      {
+        id: prestationAnchors.extensionsSurelevations,
+        title: 'Extensions et surélévations',
+        body: 'Création de surfaces supplémentaires dans le respect de l’existant, avec une attention particulière portée à l’intégration architecturale et à la qualité des espaces.',
+      },
+      {
+        title: 'Construction neuve',
+        body: 'Conception de bâtiments adaptés aux besoins de leurs occupants, dans une recherche d’équilibre entre qualité architecturale, performance environnementale et maîtrise du budget.',
+      },
+      {
+        id: prestationAnchors.architectureInterieure,
+        title: 'Architecture intérieure',
+        body: 'Réorganisation des espaces, optimisation des circulations, choix des matériaux, de l’éclairage et des ambiances afin de créer des lieux fonctionnels et harmonieux.',
+      },
+      {
+        id: prestationAnchors.architectureCommerciale,
+        title: 'Architecture commerciale',
+        body: 'Conception d’espaces professionnels et commerciaux valorisant l’identité de votre activité tout en optimisant les usages et l’expérience des utilisateurs.',
+      },
+    ],
+  },
+];
 
-Avec plus de 14 ans d’expérience dans le domaine, nous proposons des solutions adaptées pour chaque projet. Nous vous accompagnons tout au long de vos travaux : de la conception et design des espaces, à l’établissement des plans, au choix des matériaux et du mobilier, ainsi que pendant le suivi complet du chantier.`;
+const SUIVI_GROUPS: PrestationGroup[] = [
+  {
+    id: prestationAnchors.demarchesAdministratives,
+    title: 'Démarches administratives',
+    body: 'Nous prenons en charge la constitution et le suivi des dossiers nécessaires à la réalisation du projet :',
+    list: [
+      'Déclaration préalable',
+      'Permis de construire',
+      'Autorisations administratives',
+      'Échanges avec les services instructeurs',
+    ],
+  },
+  {
+    id: prestationAnchors.maitriseOeuvre,
+    title: 'Maîtrise d’œuvre et suivi de chantier',
+    body: `Élaboration du dossier de consultation des entreprises, analyse des offres, assistance dans le choix des entreprises et accompagnement dans la mise au point des marchés de travaux.
 
-const SERVICE_02 = `De la première pierre à la remise des clés, nous assurons la coordination technique et administrative.
-
-Nous prenons en charge le pilotage du chantier et la coordination des entreprises. Notre gestion de projet garantit le respect des délais, des budgets et de l'intégrité architecturale du concept initial.
-
-Notre expertise nous permet d’analyser tous les paramètres de votre projet avant d’engager vos travaux : diagnostic de l’existant, examen des contraintes techniques (murs porteurs, présence de réseaux…) et étude de mise au point technique (plans d’électricité, plomberie, chauffage et ventilation).`;
-
-const SERVICE_03 = `Chaque projet naît d’un dialogue. Nous travaillons en étroite collaboration avec des partenaires spécialisés en architecture d’intérieur, afin de concevoir des espaces cohérents, sensibles et parfaitement adaptés aux usages.
-
-Cette synergie permet d’enrichir le processus de création dès les premières étapes. Architecte et architecte d’intérieur unissent leurs expertises pour penser simultanément les volumes, les circulations, les matières et les ambiances.
-
-Au fil du projet, cette collaboration assure une continuité entre l’enveloppe architecturale et les espaces intérieurs, où le mobilier, la lumière et les textures participent pleinement à l’identité du lieu.
-
-Travailler main dans la main avec nos partenaires, c’est offrir à nos clients une approche globale, fluide et exigeante. C’est aussi garantir un résultat sur mesure, où esthétique, confort et fonctionnalité s’accordent avec justesse pour donner vie à des espaces uniques et durables.`;
+Coordination des intervenants, suivi technique et contrôle de la conformité des travaux, suivi financier et accompagnement lors de réception finale de l’ouvrage. Nous assurons le pilotage du chantier.`,
+  },
+];
 
 export default function PrestationsPage() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: 'smooth' });
+  }, [hash]);
+
   return (
     <div>
       <Seo
@@ -33,40 +95,27 @@ export default function PrestationsPage() {
         path={seo.prestations.path}
         image={seo.prestations.image}
       />
-      <div className="flex flex-col px-8 py-20 md:py-24 gap-16">
-        <ServiceSection
-          number="01"
-          eyebrow="Concept"
-          title="Conception & Design"
-          body={SERVICE_01}
-          image="/images/prestation-service-01-conception.webp"
-          imageAlt="Dessin architectural — Conception et design"
-          imageWidth={512}
-          imageHeight={512}
+      <div className="flex flex-col gap-16 bg-lga-bg pt-20 pb-16 md:pt-24">
+        <PrestationSection
+          eyebrow="01 / Prestations"
+          intro={PRESTATIONS_INTRO}
+          groups={CONCEPTION_GROUPS}
+          image="/images/prestation-conception-ville.webp"
+          imageAlt="Vue urbaine — conception architecturale"
+          imageWidth={591}
+          imageHeight={591}
         />
-        <ServiceSection
-          number="02"
-          eyebrow="Exécution"
-          title="Maîtrise d'Œuvre"
-          body={SERVICE_02}
+        <PrestationSection
+          groups={SUIVI_GROUPS}
           image="/images/prestation-service-02-maitrise.webp"
-          imageAlt="Chantier — Maîtrise d'œuvre"
+          imageAlt="Bardage bois — maîtrise d’œuvre et suivi de chantier"
           imageWidth={1500}
           imageHeight={1000}
-          reverse
+          imageAlign="end"
+          imageClassName="h-[300px]"
         />
-        <ServiceSection
-          number="03"
-          eyebrow="Intimité"
-          title="Architecture d'Intérieur"
-          body={SERVICE_03}
-          image="/images/prestation-service-03-interieur.webp"
-          imageAlt="Dessin architectural — Architecture d'intérieur"
-          imageWidth={1333}
-          imageHeight={2000}
-        />
-        <ContexteSection />
       </div>
+      <HonorairesSection />
       <CtaSection />
     </div>
   );
