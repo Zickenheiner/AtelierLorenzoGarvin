@@ -4,7 +4,7 @@ export default function ContactSection() {
       <div className="mx-auto flex max-w-[1216px] flex-col items-center gap-12">
         <div className="flex flex-col items-center text-center">
           <img
-            src="/images/logoLGA2.png"
+            src="/images/logoLGA2.jpg"
             alt="LGA — Lorenzo Garvin"
             loading="lazy"
             className="my-2 h-70 w-auto object-contain"
@@ -32,8 +32,9 @@ export default function ContactSection() {
             className="mt-6 max-w-[720px] text-center text-[15px] leading-6 text-[var(--lga-ink)]"
             style={{ fontFamily: 'var(--font-display)', fontWeight: 500 }}
           >
-            Basée à Toulouse, l’atelier conçoit et réalise des projets architecturaux sur l’ensemble
-            du territoire toulousain et ses environs.
+            Basée à Toulouse, l’atelier conçoit et réalise des projets
+            architecturaux sur l’ensemble du territoire toulousain et ses
+            environs.
           </p>
         </div>
       </div>
