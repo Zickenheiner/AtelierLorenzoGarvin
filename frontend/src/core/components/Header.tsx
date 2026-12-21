@@ -6,7 +6,8 @@ import { useLocation } from 'react-router-dom';
 
 const NAV_LINKS = [
   { label: 'Accueil', href: routes.home },
-  { label: 'Projets', href: routes.projetsList },
+  { label: 'Atelier', href: routes.atelier },
+  { label: 'Projets', href: routes.realisationsList },
   { label: 'Prestations', href: routes.prestations },
   { label: 'Contact', href: routes.contact },
 ];
@@ -33,16 +34,19 @@ export default function Header() {
       <header className="fixed top-0 right-0 left-0 z-50 w-full bg-[var(--lga-bg)]">
         <div className="mx-auto flex items-center justify-between border-b border-gray-200 px-2 sm:px-4 md:px-8 py-2">
           <div className="flex items-center gap-4 max-md:justify-between w-full">
-            <img
-              src="/images/logoLGA.png"
-              alt="LGA"
-              width={50}
-              height={50}
-              loading="eager"
-              className="h-[50px] w-[50px] object-contain"
-            />
+            <a href={routes.home}>
+              <img
+                src="/images/logoLGA.png"
+                alt="LGA"
+                width={50}
+                height={50}
+                loading="eager"
+                className="h-[50px] w-[50px] object-contain"
+                onClick={() => (window.location.href = routes.home)}
+              />
+            </a>
             <span
-              className="text-[18px] leading-[25px] font-bold tracking-[-0.06em] text-[var(--lga-ink)]"
+              className="text-[13px] leading-[25px] font-bold tracking-[-0.06em] text-[var(--lga-ink)]"
               style={{ fontFamily: 'var(--font-body)' }}
             >
               atelier d&rsquo;architecture LGA
@@ -64,13 +68,16 @@ export default function Header() {
           </div>
 
           <nav className="hidden md:block">
-            <ul className="flex items-center gap-12">
-              {NAV_LINKS.map((link) => (
-                <li key={link.label}>
+            <ul className="flex items-center gap-6">
+              {NAV_LINKS.map((link, index) => (
+                <li key={link.label} className="flex items-center gap-6">
+                  {index > 0 && (
+                    <span aria-hidden="true" className="h-4 w-px bg-gray-300" />
+                  )}
                   <a
                     href={link.href}
                     className={cn(
-                      'text-[16px] leading-6 tracking-[-0.025em] transition-colors hover:text-[var(--lga-ink)]',
+                      'text-[13px] leading-6 tracking-[-0.025em] transition-colors hover:text-[var(--lga-ink)]',
                       isActive(link.href)
                         ? 'font-bold text-[#000000]'
                         : 'font-normal text-[var(--lga-subtle)]',
@@ -131,7 +138,7 @@ export default function Header() {
               href={link.href}
               onClick={() => setIsOpen(false)}
               className={cn(
-                'rounded-lg px-4 py-3 text-[18px] leading-6 tracking-[-0.025em] transition-colors',
+                'rounded-lg px-4 py-3 text-[13px] leading-6 tracking-[-0.025em] transition-colors',
                 isActive(link.href)
                   ? 'bg-black/[0.04] font-bold text-[#000000]'
                   : 'font-normal text-[var(--lga-subtle)] hover:bg-black/[0.03] hover:text-[var(--lga-ink)]',

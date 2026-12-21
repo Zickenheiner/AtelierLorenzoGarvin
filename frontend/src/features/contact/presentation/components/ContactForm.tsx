@@ -32,7 +32,7 @@ const FIELDS: Array<{
 ];
 
 const INPUT_BASE =
-  'w-full bg-transparent border-0 border-b border-[#c6c6c6]/40 py-3 text-[18px] leading-7 tracking-[0.1em] text-[var(--lga-ink)] placeholder:text-[var(--lga-muted)] focus:border-[var(--lga-ink)] focus:outline-none transition-colors';
+  'w-full bg-transparent border-0 border-b border-[#c6c6c6]/40 py-3 text-[13px] leading-7 tracking-[0.1em] text-[var(--lga-ink)] placeholder:text-[var(--lga-muted)] focus:border-[var(--lga-ink)] focus:outline-none transition-colors';
 
 export default function ContactForm() {
   // Honeypot anti-spam : champ piège invisible. Rempli uniquement par les bots.

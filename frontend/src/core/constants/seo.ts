@@ -5,6 +5,13 @@ const seo = {
       "Atelier d'architecture dirigé par Lorenzo Garvin : conception & design, maîtrise d'œuvre et architecture d'intérieur. Une architecture sensible, pensée pour le lieu, la lumière et les usages.",
     path: '/',
   },
+  atelier: {
+    title: 'Atelier',
+    description:
+      "Découvrez l'Atelier LGA — Lorenzo Garvin : sa philosophie, son accompagnement et le déroulement d'un projet. Une architecture sobre, durable et sensible, du premier échange à la réception du chantier.",
+    path: '/atelier',
+    image: '/images/atelier-lga.webp',
+  },
   prestations: {
     title: 'Prestations',
     description:

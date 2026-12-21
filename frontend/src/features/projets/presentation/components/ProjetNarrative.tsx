@@ -51,7 +51,7 @@ export default function ProjetNarrative({ projet }: Props) {
             {paragraphs.map((para, idx) => (
               <p
                 key={idx}
-                className="text-[17px] leading-[1.85] text-[var(--lga-ink)] sm:text-[18px]"
+                className="text-[13px] leading-[18px] text-[var(--lga-ink)]"
                 style={{ fontFamily: 'var(--font-body)', fontWeight: 400 }}
               >
                 {para}

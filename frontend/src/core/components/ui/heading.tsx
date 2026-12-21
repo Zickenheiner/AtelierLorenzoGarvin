@@ -7,15 +7,14 @@ const headingVariants = cva(
   {
     variants: {
       level: {
-        h1: 'text-[28px] leading-[36px] font-medium sm:text-[32px] sm:leading-[40px]',
-        h2: 'text-[24px] leading-8 font-medium sm:text-[28px] lg:text-[30px] lg:leading-9',
-        h3: 'text-[20px] leading-7 font-medium sm:text-[22px]',
+        h1: 'text-[18px] leading-[40px] font-medium',
+        h2: 'text-[18px] leading-[40px] font-medium',
+        h3: 'text-[18px] leading-[40px] font-medium',
       },
       size: {
         default: '',
-        hero: 'text-[40px] leading-[1.05] tracking-[-0.03em] sm:text-[52px] lg:text-[64px]',
-        display:
-          'text-[36px] sm:text-[44px] leading-[1.05] uppercase md:text-[56px] font-normal',
+        hero: 'text-[18px] leading-[40px] tracking-[-0.03em]',
+        display: 'text-[18px] leading-[40px] uppercase font-normal',
       },
     },
     defaultVariants: {
