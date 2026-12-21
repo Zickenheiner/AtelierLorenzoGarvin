@@ -43,9 +43,9 @@ export default function ProjetPage() {
       />
       <ProjetJsonLd projet={projet} />
       <ProjetHero projet={projet} />
-      <ProjetNarrative projet={projet} />
       <ProjetDrawings projet={projet} />
       <ProjetGallery projet={projet} />
+      <ProjetNarrative projet={projet} />
       <ProjetNavigation projet={projet} />
     </div>
   );
