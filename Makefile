@@ -49,8 +49,11 @@ sh-%:
 
 # ─── Deploy ───────────────────────────────────────────────────────────────────
 
+# --ff-only : si le serveur a des commits locaux non poussés, le déploiement
+# s'arrête avec un message clair au lieu d'échouer sur « divergent branches ».
+# Ne jamais commiter sur le serveur : pousser d'abord sur GitHub.
 deploy:
-	git pull
+	git pull --ff-only origin main
 	$(PROD) up --build -d
 
 # Régénère le frontend (pré-rendu SSG + sitemap) en re-récupérant les projets
