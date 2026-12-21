@@ -45,7 +45,7 @@ export default function Header() {
               />
             </a>
             <span
-              className="text-[18px] leading-[25px] font-bold tracking-[-0.06em] text-[var(--lga-ink)]"
+              className="text-[13px] leading-[25px] font-bold tracking-[-0.06em] text-[var(--lga-ink)]"
               style={{ fontFamily: 'var(--font-body)' }}
             >
               atelier d&rsquo;architecture LGA
@@ -76,7 +76,7 @@ export default function Header() {
                   <a
                     href={link.href}
                     className={cn(
-                      'text-[16px] leading-6 tracking-[-0.025em] transition-colors hover:text-[var(--lga-ink)]',
+                      'text-[13px] leading-6 tracking-[-0.025em] transition-colors hover:text-[var(--lga-ink)]',
                       isActive(link.href)
                         ? 'font-bold text-[#000000]'
                         : 'font-normal text-[var(--lga-subtle)]',
@@ -137,7 +137,7 @@ export default function Header() {
               href={link.href}
               onClick={() => setIsOpen(false)}
               className={cn(
-                'rounded-lg px-4 py-3 text-[18px] leading-6 tracking-[-0.025em] transition-colors',
+                'rounded-lg px-4 py-3 text-[13px] leading-6 tracking-[-0.025em] transition-colors',
                 isActive(link.href)
                   ? 'bg-black/[0.04] font-bold text-[#000000]'
                   : 'font-normal text-[var(--lga-subtle)] hover:bg-black/[0.03] hover:text-[var(--lga-ink)]',

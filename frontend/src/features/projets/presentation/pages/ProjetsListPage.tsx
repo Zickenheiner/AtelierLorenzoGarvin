@@ -20,18 +20,13 @@ export default function ProjetsListPage() {
         path={seo.projets.path}
       />
       <Container size="xl">
-        <div className="flex flex-col gap-12 sm:gap-16 lg:gap-20">
+        <div className="flex flex-col gap-10 ">
           <header className="flex flex-col gap-4 lg:max-w-[720px]">
-            <Heading as="h1" level="h1" size="hero">
-              Projets
-            </Heading>
             <p
-              className="text-[16px] leading-[1.7] text-[var(--lga-muted)] sm:text-[17px] lg:text-[18px]"
+              className="text-[15px] leading-[1.7] text-[var(--lga-muted)]"
               style={{ fontFamily: 'var(--font-body)', fontWeight: 400 }}
             >
-              Une sélection d&rsquo;œuvres et d&rsquo;aménagements réalisés par
-              l&rsquo;atelier. Chaque projet raconte une matière, une géométrie,
-              une lumière.
+              Une sélection d’œuvres et d’aménagements réalisés par l’atelier.
             </p>
           </header>
 
@@ -41,7 +36,7 @@ export default function ProjetsListPage() {
             <ErrorAlert>Erreur : {error.message}</ErrorAlert>
           ) : !projets || projets.length === 0 ? (
             <p
-              className="text-[15px] text-[var(--lga-muted)] italic"
+              className="text-[13px] text-[var(--lga-muted)] italic"
               style={{ fontFamily: 'var(--font-body)' }}
             >
               Aucun projet à afficher pour le moment.

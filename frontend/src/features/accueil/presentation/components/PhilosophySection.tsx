@@ -21,25 +21,25 @@ export default function PhilosophySection() {
     >
       <div className="mx-auto max-w-[1216px]">
         <div className="ml-auto flex max-w-[904px] flex-col text-right lg:mr-[104px]">
-          <p className="font-display text-[16px] leading-[22px] font-normal text-[var(--lga-ink)] sm:text-[18px] sm:leading-[24px]">
+          <p className="font-display text-[13px] leading-[22px] font-normal text-[var(--lga-ink)]">
             {INTRO}
           </p>
 
-          <h3 className="font-display mt-[50px] text-[16px] leading-[16.5px] font-black tracking-[0.0556em] text-[var(--lga-muted)] sm:text-[18px]">
+          <h3 className="font-display mt-[50px] text-[13px] leading-[16.5px] font-black tracking-[0.0556em] text-[var(--lga-muted)]">
             Concevoir avec sens
           </h3>
-          <p className="font-display mt-[10px] text-[16px] leading-[22px] font-normal text-[var(--lga-ink)] sm:text-[18px] sm:leading-[24px]">
+          <p className="font-display mt-[10px] text-[13px] leading-[22px] font-normal text-[var(--lga-ink)]">
             {APPROCHE}
           </p>
 
-          <h3 className="font-display mt-[50px] text-[16px] leading-[16.5px] font-black tracking-[0.0556em] text-[var(--lga-muted)] sm:text-[18px]">
+          <h3 className="font-display mt-[50px] text-[13px] leading-[16.5px] font-black tracking-[0.0556em] text-[var(--lga-muted)]">
             Domaines d’intervention
           </h3>
           <ul className="mt-[10px] flex flex-col gap-[10px]">
             {DOMAINES.map((domaine) => (
               <li
                 key={domaine}
-                className="font-display text-[16px] leading-[16.5px] font-medium tracking-[0.0611em] text-[var(--lga-muted)] underline underline-offset-4 sm:text-[18px]"
+                className="font-display text-[13px] leading-[16.5px] font-medium tracking-[0.0611em] text-[var(--lga-muted)] underline underline-offset-4"
               >
                 {domaine}
               </li>

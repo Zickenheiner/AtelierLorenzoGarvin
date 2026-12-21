@@ -18,7 +18,8 @@ export default function ProjetNavigation({ projet }: Props) {
 
   if (currentIndex === -1 || ordered.length < 2) return null;
 
-  const previous = ordered[(currentIndex - 1 + ordered.length) % ordered.length];
+  const previous =
+    ordered[(currentIndex - 1 + ordered.length) % ordered.length];
   const next = ordered[(currentIndex + 1) % ordered.length];
 
   return (
@@ -42,7 +43,7 @@ export default function ProjetNavigation({ projet }: Props) {
               <span className="font-display text-[11px] leading-[16.5px] font-normal tracking-[0.1em] text-[var(--lga-muted)]">
                 Précédent
               </span>
-              <span className="truncate text-[16px] leading-7 font-bold text-[var(--lga-ink)] uppercase sm:text-[20px]">
+              <span className="truncate text-[13px] leading-7 font-bold text-[var(--lga-ink)] uppercase">
                 {previous.title}
               </span>
             </span>
@@ -57,7 +58,7 @@ export default function ProjetNavigation({ projet }: Props) {
               <span className="font-display text-[11px] leading-[16.5px] font-normal tracking-[0.1em] text-[var(--lga-muted)]">
                 Suivant
               </span>
-              <span className="truncate text-[16px] leading-7 font-bold text-[var(--lga-ink)] uppercase sm:text-[20px]">
+              <span className="truncate text-[13px] leading-7 font-bold text-[var(--lga-ink)] uppercase">
                 {next.title}
               </span>
             </span>

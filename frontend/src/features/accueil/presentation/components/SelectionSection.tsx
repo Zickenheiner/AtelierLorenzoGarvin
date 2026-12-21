@@ -55,7 +55,7 @@ export default function SelectionSection() {
                   <div className="flex flex-col justify-between gap-8 bg-[var(--lga-bg)] p-6 sm:p-10 lg:h-[531px] lg:gap-0 lg:p-20">
                     <div className="flex flex-col gap-4">
                       <h3
-                        className="text-[28px] leading-9 tracking-[-0.05em] text-[var(--lga-ink)] uppercase sm:text-[32px] lg:text-[36px] lg:leading-10"
+                        className="text-[18px] leading-[40px] tracking-[-0.05em] text-[var(--lga-ink)] uppercase lg:leading-10"
                         style={{
                           fontFamily: 'var(--font-body)',
                           fontWeight: 400,
@@ -64,7 +64,7 @@ export default function SelectionSection() {
                         {projet.title}
                       </h3>
                       <p
-                        className="text-[16px] leading-[1.85] text-[var(--lga-ink)] sm:text-[17px] lg:text-[18px] lg:leading-[1.85]"
+                        className="text-[13px] leading-[18px] text-[var(--lga-ink)]"
                         style={{
                           fontFamily: 'var(--font-body)',
                           fontWeight: 400,
