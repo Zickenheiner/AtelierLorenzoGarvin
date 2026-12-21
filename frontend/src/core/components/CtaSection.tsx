@@ -6,14 +6,14 @@ export default function CtaSection() {
     <section className="relative w-full overflow-hidden bg-[#323232]">
       <div className="relative z-10 mx-auto flex max-w-[1216px] flex-col items-center gap-8 px-8 py-24 text-center">
         <h2
-          className="text-[40px] leading-[1.2] tracking-[-0.02em] text-[var(--lga-hero-text)] sm:text-[50px] sm:leading-[90px]"
+          className="text-[28px] leading-[1.2] tracking-[0.02em] uppercase md:text-[34px] text-[var(--lga-hero-text)]"
           style={{ fontFamily: 'var(--font-display)', fontWeight: 400 }}
         >
-          Construisons votre projet.
+          Construisons votre projet
         </h2>
 
         <p
-          className="max-w-[672px] text-[18px] leading-[1.85] text-[var(--lga-hero-text)] sm:text-[20px]"
+          className="max-w-[672px] text-[13px] leading-[18px] text-[var(--lga-hero-text)]"
           style={{ fontFamily: 'var(--font-body)', fontWeight: 300 }}
         >
           Notre équipe est prête à transformer vos idées en réalité
